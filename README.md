@@ -5,18 +5,18 @@ This is a collection of example Appium TestNG tests written for the AWS Device F
 
 # Android
 ## Getting Started
-1. Follow the **[official Appium getting started guide](http://appium.io/slate/en/tutorial/android.html?java#getting-started-with-appium)** and install the Appium server and dependencies. 
+1. Follow the **[official Appium getting started guide](https://appium.io/docs/en/latest/quickstart/)** and install the Appium server and dependencies.
 
-	**AWS Device Farm supports Appium version 1.7.2. Using a different version locally may cause unexpected results when running Appium tests on AWS Device Farm.**
-2. In order to use 1.7.2, download Appium through NPM with this command: 
+	**AWS Device Farm supports Appium 2.x. The default test spec handles Appium installation automatically — you do not need to install Appium locally to run tests on Device Farm.**
+2. To run tests locally, install Appium 2.x through NPM:
 	```
-	npm install -g appium@1.7.2
+	npm install -g appium
+	appium driver install uiautomator2
 	```
 3. Verify that you have Appium installed with this command: 
 	```
 	appium -v
 	```
-   You should get "1.7.2" as the output
 
 ## Creating a new Java Appium Test Project Using Maven
 1. Create a new Maven project using a Java IDE. **The example in this tutorial is for [IntelliJ IDEA Community Edition](http://www.jetbrains.com/idea/download/)**.
@@ -29,13 +29,13 @@ This is a collection of example Appium TestNG tests written for the AWS Device F
     	    <dependency>
         	    <groupId>org.testng</groupId>
             	<artifactId>testng</artifactId>
-	            <version>6.11</version>
+	            <version>7.11.0</version>
     	        <scope>test</scope>
         	</dependency>
 	        <dependency>
     	        <groupId>io.appium</groupId>
         	    <artifactId>java-client</artifactId>
-            	<version>4.1.2</version>
+            	<version>7.6.0</version>
 	        </dependency>
     	</dependencies>
         ```
@@ -83,7 +83,6 @@ Once the Maven command above is finished it will produce a "zip-with-dependencie
 ### Strategies for Native Features
 |Feature|Android Implementation|Tests|
 |--------|----------------------|-------|
-|[Camera](http://developer.android.com/guide/topics/media/camera.html)  |[source code](https://github.com/awslabs/aws-device-farm-sample-app-for-android/blob/master/app/src/main/java/com/amazonaws/devicefarm/android/referenceapp/Fragments/Tabs/Native/Native_CameraFragment.java) |[source code](https://github.com/awslabs/aws-device-farm-appium-tests-for-sample-app/blob/master/src/test/java/Tests/Native/CameraTest.java)|
 |[Image Collection Grid](http://developer.android.com/guide/topics/ui/layout/gridview.html)|[source code](https://github.com/awslabs/aws-device-farm-sample-app-for-android/blob/master/app/src/main/java/com/amazonaws/devicefarm/android/referenceapp/Fragments/Tabs/Native/Native_ImageGalleryFragment.java)|[source code](https://github.com/awslabs/aws-device-farm-appium-tests-for-sample-app/blob/master/src/test/java/Tests/Native/ImageGalleryTest.java)|
 |[Scroll View](http://developer.android.com/reference/android/widget/ScrollView.html)|[source code](https://github.com/awslabs/aws-device-farm-sample-app-for-android/blob/master/app/src/main/res/layout/native_content_scrolling.xml)|[source code](https://github.com/awslabs/aws-device-farm-appium-tests-for-sample-app/blob/master/src/test/java/Tests/Native/ScrollViewTest.java)
 |Out of View Content|[source code](https://github.com/awslabs/aws-device-farm-sample-app-for-android/blob/master/app/src/main/res/layout/native_out_of_view_scrolling.xml)|[source code](https://github.com/awslabs/aws-device-farm-appium-tests-for-sample-app/blob/master/src/test/java/Tests/Native/OutOfViewTest.java)|

@@ -18,23 +18,19 @@ package Pages.Inputs;
 import Pages.BasePage;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
-import io.appium.java_client.SwipeElementDirection;
 import io.appium.java_client.pagefactory.AndroidFindBy;
+import org.openqa.selenium.Point;
+import org.openqa.selenium.interactions.Pause;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 
-/**
- * A page for a pull to refresh control
- */
-public class PullToRefreshPage extends BasePage
-{
-    /**
-     * The scrollview
-     */
+import java.time.Duration;
+import java.util.Collections;
+
+public class PullToRefreshPage extends BasePage {
     @AndroidFindBy(className = "android.widget.ScrollView")
     private MobileElement scrollView;
 
-    /**
-     * The display
-     */
     @AndroidFindBy(id = "com.amazonaws.devicefarm.android.referenceapp:id/input_refresh_display")
     private MobileElement display;
 
@@ -42,19 +38,20 @@ public class PullToRefreshPage extends BasePage
         super(driver);
     }
 
-    /**
-     * Pulls down to refresh
-     */
     public void pullToRefresh() {
         try {
-            scrollView.swipe(SwipeElementDirection.DOWN, 10, 10, 100);
-        } catch (Exception e) {} // Catch "The swipe did not complete successfully" error
+            Point center = scrollView.getCenter();
+            PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+            Sequence swipe = new Sequence(finger, 1);
+            swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), center.x, center.y - 100));
+            swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+            swipe.addAction(new Pause(finger, Duration.ofMillis(100)));
+            swipe.addAction(finger.createPointerMove(Duration.ofMillis(500), PointerInput.Origin.viewport(), center.x, center.y + 400));
+            swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+            driver.perform(Collections.singletonList(swipe));
+        } catch (Exception e) {}
     }
 
-    /**
-     *
-     * @return the display text
-     */
     public String getDisplayText(){
         return display.getText();
     }

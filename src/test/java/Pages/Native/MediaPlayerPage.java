@@ -27,7 +27,7 @@ public class MediaPlayerPage extends BasePage {
     /**
      * The media player
      */
-    @AndroidFindBy(accessibility = "Content Playing")
+    @AndroidFindBy(id = "com.amazonaws.devicefarm.android.referenceapp:id/native_video_player")
     private MobileElement videoView;
 
     public MediaPlayerPage(AppiumDriver driver) {
@@ -39,6 +39,10 @@ public class MediaPlayerPage extends BasePage {
      * @return content description of the media player
      */
     public String getMediaPlayerStatus() {
-        return videoView.getAttribute("name");
+        String status = videoView.getAttribute("contentDescription");
+        if (status == null || status.isEmpty()) {
+            status = videoView.getAttribute("name");
+        }
+        return status;
     }
 }

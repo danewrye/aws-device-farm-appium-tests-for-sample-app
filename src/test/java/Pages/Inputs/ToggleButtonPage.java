@@ -32,6 +32,12 @@ public class ToggleButtonPage extends BasePage {
     @AndroidFindBy(className = "android.widget.Switch")
     private MobileElement toggleSwitch;
 
+    /**
+     * The toggle display
+     */
+    @AndroidFindBy(id = "com.amazonaws.devicefarm.android.referenceapp:id/input_switch_display")
+    private MobileElement toggleDisplay;
+
     public ToggleButtonPage(AppiumDriver driver) {
         super(driver);
     }
@@ -48,8 +54,10 @@ public class ToggleButtonPage extends BasePage {
      * @return the display
      */
     public String getToggleDisplayStatus() {
-        List frameLayouts = driver.findElementsByClassName("android.widget.FrameLayout");
-        MobileElement toggleDisplay = (MobileElement) frameLayouts.get(frameLayouts.size() - 1);
-        return toggleDisplay.getAttribute("name");
+        String status = toggleDisplay.getAttribute("contentDescription");
+        if (status == null || status.isEmpty()) {
+            status = toggleDisplay.getAttribute("name");
+        }
+        return status;
     }
 }

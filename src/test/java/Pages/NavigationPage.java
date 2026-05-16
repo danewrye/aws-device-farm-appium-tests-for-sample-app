@@ -16,6 +16,7 @@
 package Pages;
 
 import io.appium.java_client.AppiumDriver;
+import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
@@ -68,7 +69,8 @@ public class NavigationPage extends BasePage{
 
             }
             if (categoryElement == null) {
-                driver.scrollTo(categoryName);
+                ((AndroidDriver) driver).findElementByAndroidUIAutomator(
+                    "new UiScrollable(new UiSelector().scrollable(true)).scrollTextIntoView(\"" + categoryName + "\")");
             }
         }
 

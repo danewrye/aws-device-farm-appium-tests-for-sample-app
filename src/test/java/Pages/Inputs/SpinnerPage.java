@@ -56,7 +56,10 @@ public class SpinnerPage extends BasePage{
      */
     public void selectSpinnerAtIndex(int index) {
         spinner.click();
-        List<WebElement> entries = driver.findElementsByClassName("android.widget.TextView");
+        List<WebElement> entries = driver.findElementsByClassName("android.widget.CheckedTextView");
+        if (entries.isEmpty()) {
+            entries = driver.findElementsByClassName("android.widget.TextView");
+        }
         selectedEntry = entries.get(index).getText();
         entries.get(index).click();
     }

@@ -18,17 +18,17 @@ package Pages.Native;
 import Pages.BasePage;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
-import io.appium.java_client.SwipeElementDirection;
 import io.appium.java_client.pagefactory.AndroidFindBy;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Pause;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 
-/**
- * A page for a element hidden from the screen inside a scrollview
- */
+import java.time.Duration;
+import java.util.Collections;
+
 public class OutOfViewPage extends BasePage {
-    /**
-     * The scrollview
-     */
     @AndroidFindBy(className = "android.widget.ScrollView")
     private MobileElement scrollView;
 
@@ -36,23 +36,24 @@ public class OutOfViewPage extends BasePage {
         super(driver);
     }
 
-    /**
-     *
-     * @return if the hidden element is displayed
-     */
     public boolean isHiddenTextDisplayed() {
         WebElement outOfViewText = driver.findElementById("com.amazonaws.devicefarm.android.referenceapp:id/hidden_text");
         return outOfViewText.isDisplayed();
     }
 
-    /**
-     * Scrolls to the bottom of the scrollview
-     */
     public void scrollDownToHiddenText() {
         try {
-            scrollView.swipe(SwipeElementDirection.UP, 10, 10, 1000);
-            scrollView.swipe(SwipeElementDirection.UP, 10, 10, 1000);
-            scrollView.swipe(SwipeElementDirection.UP, 10, 10, 1000);
-        } catch (Exception e) {} // Catch "The swipe did not complete successfully" error
+            for (int i = 0; i < 3; i++) {
+                Point center = scrollView.getCenter();
+                PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+                Sequence swipe = new Sequence(finger, 1);
+                swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), center.x, center.y + 200));
+                swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+                swipe.addAction(new Pause(finger, Duration.ofMillis(200)));
+                swipe.addAction(finger.createPointerMove(Duration.ofMillis(500), PointerInput.Origin.viewport(), center.x, center.y - 200));
+                swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+                driver.perform(Collections.singletonList(swipe));
+            }
+        } catch (Exception e) {}
     }
 }

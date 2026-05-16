@@ -18,16 +18,16 @@ package Pages.Native;
 import Pages.BasePage;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
-import io.appium.java_client.SwipeElementDirection;
 import io.appium.java_client.pagefactory.AndroidFindBy;
+import org.openqa.selenium.Point;
+import org.openqa.selenium.interactions.Pause;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 
-/**
- * A page for a scroll view
- */
+import java.time.Duration;
+import java.util.Collections;
+
 public class ContentScrollingPage extends BasePage {
-    /**
-     * Scroll view
-     */
     @AndroidFindBy(className = "android.widget.ScrollView")
     private MobileElement scrollView;
 
@@ -35,17 +35,18 @@ public class ContentScrollingPage extends BasePage {
         super(driver);
     }
 
-    /**
-     * Scroll down
-     */
     public void scrollDown(){
-        scrollView.swipe(SwipeElementDirection.UP, 10, 10, 10000);
+        Point center = scrollView.getCenter();
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence swipe = new Sequence(finger, 1);
+        swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), center.x, center.y + 200));
+        swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        swipe.addAction(new Pause(finger, Duration.ofMillis(200)));
+        swipe.addAction(finger.createPointerMove(Duration.ofMillis(1000), PointerInput.Origin.viewport(), center.x, center.y - 200));
+        swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+        driver.perform(Collections.singletonList(swipe));
     }
 
-    /**
-     *
-     * @return if the scrollview is displayed
-     */
     public boolean scrollViewDisplayed(){
         return scrollView.isDisplayed();
     }

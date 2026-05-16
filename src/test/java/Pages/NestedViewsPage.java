@@ -18,6 +18,8 @@ package Pages;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 import io.appium.java_client.pagefactory.AndroidFindBy;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
 
@@ -60,6 +62,14 @@ public class NestedViewsPage extends BasePage {
      * @return up message text
      */
     public String getUpMessage() {
+        new WebDriverWait(driver, 10).until(d -> {
+            try {
+                List elems = d.findElements(By.className("android.widget.TextView"));
+                return elems.size() > 0 && ((MobileElement) elems.get(elems.size() - 1)).getText() != null;
+            } catch (Exception e) {
+                return false;
+            }
+        });
         List textViews = driver.findElementsByClassName("android.widget.TextView");
         return ((MobileElement) textViews.get(textViews.size() - 1)).getText();
     }

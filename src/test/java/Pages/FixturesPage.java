@@ -17,6 +17,7 @@ package Pages;
 
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
+import io.appium.java_client.android.AndroidDriver;
 
 import java.util.List;
 
@@ -68,7 +69,8 @@ public class FixturesPage extends BasePage {
      * @return status of radio signal as a String
      */
     private String getStatus(String radioName) {
-        driver.scrollTo(radioName);
+        ((AndroidDriver) driver).findElementByAndroidUIAutomator(
+            "new UiScrollable(new UiSelector().scrollable(true)).scrollTextIntoView(\"" + radioName + "\")");
         List textViews = driver.findElementsByClassName("android.widget.TextView");
 
         int idx;

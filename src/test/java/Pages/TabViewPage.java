@@ -19,19 +19,23 @@ import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Pause;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
+
+import java.time.Duration;
+import java.util.Collections;
 
 public class TabViewPage extends BasePage{
     private static final double START_OFFSET = 0.95;
     private static final double END_OFFSET = 0.05;
     private static final int SWIPE_DURATION = 1000;
     private static final int ALERT_POP_UP_DELAY = 1000;
-    private static final String BAD_VIDEO_TEXT = "Can't play this video.";
-    private static final String OK_BUTTON_NAME = "OK";
 
     @AndroidFindBy(id = "container_body")
     private MobileElement tabViewContainer;
-
 
     public TabViewPage(AppiumDriver driver) {
         super(driver);
@@ -43,7 +47,15 @@ public class TabViewPage extends BasePage{
         int startX = (int) (size.width * START_OFFSET);
         int endX = (int) (size.width * END_OFFSET);
         int startY = size.height / 4;
-        driver.swipe(startX, startY, endX, startY, SWIPE_DURATION);
+
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence swipe = new Sequence(finger, 1);
+        swipe.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), startX, startY));
+        swipe.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        swipe.addAction(new Pause(finger, Duration.ofMillis(SWIPE_DURATION)));
+        swipe.addAction(finger.createPointerMove(Duration.ofMillis(SWIPE_DURATION), PointerInput.Origin.viewport(), endX, startY));
+        swipe.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+        driver.perform(Collections.singletonList(swipe));
 
         acceptBadVideoAlert();
     }

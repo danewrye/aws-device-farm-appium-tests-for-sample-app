@@ -18,59 +18,54 @@ package Pages.Inputs;
 import Pages.BasePage;
 import io.appium.java_client.AppiumDriver;
 import io.appium.java_client.MobileElement;
-import io.appium.java_client.SwipeElementDirection;
-import io.appium.java_client.TouchAction;
 import io.appium.java_client.pagefactory.AndroidFindBy;
+import org.openqa.selenium.Point;
+import org.openqa.selenium.interactions.Pause;
+import org.openqa.selenium.interactions.PointerInput;
+import org.openqa.selenium.interactions.Sequence;
 
-/**
- * A page for gestures
- */
+import java.time.Duration;
+import java.util.Collections;
+
 public class GesturesPage extends BasePage {
-    /**
-     * A page that performs specific gestures
-     */
     @AndroidFindBy(id = "com.amazonaws.devicefarm.android.referenceapp:id/input_gesture_action_pad")
     private MobileElement gestureBox;
 
-    /**
-     * The displays which lists the performed gestures
-     */
     @AndroidFindBy(id = "com.amazonaws.devicefarm.android.referenceapp:id/input_gesture_content")
     private MobileElement display;
-
 
     public GesturesPage(AppiumDriver driver) {
         super(driver);
     }
 
-    /**
-     * Performs a single press
-     */
     public void singlePress() {
         gestureBox.click();
     }
 
-    /**
-     * Performs a long press
-     */
     public void longPress() {
-        TouchAction touchAction = new TouchAction(driver);
-        touchAction.longPress(gestureBox).perform();
+        Point center = gestureBox.getCenter();
+        PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+        Sequence longPress = new Sequence(finger, 1);
+        longPress.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), center.x, center.y));
+        longPress.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+        longPress.addAction(new Pause(finger, Duration.ofSeconds(2)));
+        longPress.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+        driver.perform(Collections.singletonList(longPress));
     }
 
-    /**
-     * performs a fling gesture
-     */
     public void flingGesture() {
         try {
-            gestureBox.swipe(SwipeElementDirection.UP, 10, 10, 100);
-        } catch (Exception e) {} // Catch "The swipe did not complete successfully" error
+            Point center = gestureBox.getCenter();
+            PointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");
+            Sequence fling = new Sequence(finger, 1);
+            fling.addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), center.x, center.y));
+            fling.addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()));
+            fling.addAction(finger.createPointerMove(Duration.ofMillis(100), PointerInput.Origin.viewport(), center.x, center.y - 200));
+            fling.addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));
+            driver.perform(Collections.singletonList(fling));
+        } catch (Exception e) {}
     }
 
-    /**
-     *
-     * @return the text of the last action performed
-     */
     public String getLastAction(){
         String[] entries = display.getText().split("\n");
         return entries[entries.length - 1];

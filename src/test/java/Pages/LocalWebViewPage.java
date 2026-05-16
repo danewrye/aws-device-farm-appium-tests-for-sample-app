@@ -16,7 +16,6 @@
 package Pages;
 
 import io.appium.java_client.AppiumDriver;
-import io.appium.java_client.pagefactory.AndroidFindAll;
 import io.appium.java_client.pagefactory.AndroidFindBy;
 import org.openqa.selenium.WebElement;
 
@@ -29,17 +28,13 @@ public class LocalWebViewPage extends BasePage {
     /**
      * All of the text inputs
      */
-    @AndroidFindAll(
-            @AndroidFindBy(className = "android.widget.EditText")
-    )
+    @AndroidFindBy(className = "android.widget.EditText")
     private List<WebElement> inputs;
 
     /**
      * All of the views
      */
-    @AndroidFindAll(
-            @AndroidFindBy(className = "android.view.View")
-    )
+    @AndroidFindBy(className = "android.view.View")
     private List<WebElement> output;
 
 

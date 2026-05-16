@@ -33,7 +33,7 @@ public class HomePage extends BasePage{
     /**
      * the subheader of the homepage
      */
-    @AndroidFindBy(id = "Homepage Subheader")
+    @AndroidFindBy(accessibility = "Homepage Subheader")
     private WebElement subheader;
 
     public HomePage(AppiumDriver driver) {
